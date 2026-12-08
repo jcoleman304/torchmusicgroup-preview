@@ -300,7 +300,7 @@ async function handleSubscribe(e) {
 // ── Artist Services inquiry form ──
 // Paste the deployed Google Apps Script web app URL here. While it is empty,
 // the form opens a pre-filled email to info@torchmusicgroup.com instead.
-const INQUIRY_ENDPOINT = '';
+const INQUIRY_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyQS2WSA-4aV0H5BGR069v9rmW-3nmKnRbOP1_xT6siNl2ks-7POVDSl0bUrb_AX4ja/exec';
 const INQUIRY_FALLBACK_EMAIL = 'info@torchmusicgroup.com';
 
 const inquiryForm = document.getElementById('inquiryForm');
