@@ -296,3 +296,63 @@ async function handleSubscribe(e) {
     }
     return false;
 }
+
+// ── Artist Services inquiry form ──
+// Paste the deployed Google Apps Script web app URL here. While it is empty,
+// the form opens a pre-filled email to info@torchmusicgroup.com instead.
+const INQUIRY_ENDPOINT = '';
+const INQUIRY_FALLBACK_EMAIL = 'info@torchmusicgroup.com';
+
+const inquiryForm = document.getElementById('inquiryForm');
+if (inquiryForm) {
+    const statusEl = document.getElementById('inquiryStatus');
+    const submitBtn = document.getElementById('inquirySubmit');
+    const doneEl = document.getElementById('inquiryDone');
+
+    const mailtoFallback = (d) => {
+        const body = [
+            'Name: ' + d.name,
+            'Email: ' + d.email,
+            'I am a: ' + d.role,
+            'Handle: ' + d.handle,
+            '',
+            d.message
+        ].join('\n');
+        window.location.href = 'mailto:' + INQUIRY_FALLBACK_EMAIL +
+            '?subject=' + encodeURIComponent('Artist Services Inquiry: ' + d.name) +
+            '&body=' + encodeURIComponent(body);
+    };
+
+    inquiryForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = {};
+        new FormData(inquiryForm).forEach((v, k) => { d[k] = String(v).trim(); });
+
+        if (!d.name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)) {
+            statusEl.textContent = 'Please enter your name and a valid email address.';
+            return;
+        }
+        if (d.company) return; // spam trap: real visitors never see this field
+
+        if (!INQUIRY_ENDPOINT) {
+            mailtoFallback(d);
+            statusEl.textContent = 'Your email app should open with your inquiry filled in. Send that email to complete it.';
+            return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        statusEl.textContent = '';
+        fetch(INQUIRY_ENDPOINT, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(d) })
+            .then(() => {
+                inquiryForm.hidden = true;
+                doneEl.hidden = false;
+            })
+            .catch(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Inquiry';
+                statusEl.innerHTML = 'Something went wrong sending your inquiry. Please email <a href="mailto:' +
+                    INQUIRY_FALLBACK_EMAIL + '">' + INQUIRY_FALLBACK_EMAIL + '</a> instead.';
+            });
+    });
+}

@@ -2381,6 +2381,80 @@ footer {
     margin-bottom: 0;
 }
 
+/* ── Artist Services: inquiry form ── */
+
+.inquiry-wrap {
+    margin-top: 96px;
+    scroll-margin-top: 110px;
+}
+
+.inquiry-heading,
+.inquiry-lede {
+    text-align: center;
+}
+
+.inquiry-lede {
+    max-width: 600px;
+    margin: 0 auto 40px;
+    font-family: var(--sans);
+    font-size: 15px;
+    font-weight: 300;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.confirm-row select {
+    width: 100%;
+    background: var(--grey-dark);
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    border-radius: 0;
+    color: var(--white);
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 300;
+    padding: 14px 16px;
+    outline: none;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+    background-position: calc(100% - 22px) 50%, calc(100% - 16px) 50%;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+    transition: border-color 0.3s ease;
+}
+
+.confirm-row select:focus {
+    border-color: var(--gold);
+}
+
+.inquiry-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.inquiry-status:empty {
+    display: none;
+}
+
+.inquiry-status {
+    color: var(--gold-light);
+}
+
+.inquiry-done {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 40px 32px;
+    border: 1px solid rgba(212, 175, 55, 0.3);
+    text-align: center;
+}
+
+.inquiry-done[hidden] {
+    display: none;
+}
+
 /* ── Artist Services: two tiers ── */
 
 .consult-hero-btns {
