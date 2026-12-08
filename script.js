@@ -74,6 +74,25 @@ function closeMobile() {
     menuBtn.children[2].style.transform = '';
 }
 
+// ── Nav dropdown (Advisory) ──
+document.querySelectorAll('.nav-dropdown').forEach((dd) => {
+    const toggle = dd.querySelector('.nav-dropdown-toggle');
+    const setOpen = (open) => {
+        dd.classList.toggle('open', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+    toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setOpen(!dd.classList.contains('open'));
+    });
+    document.addEventListener('click', (e) => {
+        if (!dd.contains(e.target)) setOpen(false);
+    });
+    dd.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { setOpen(false); toggle.focus(); toggle.blur(); }
+    });
+});
+
 // ── Particles ──
 const particlesContainer = document.getElementById('particles');
 if (particlesContainer) {
