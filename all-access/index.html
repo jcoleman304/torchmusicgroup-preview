@@ -65,6 +65,13 @@
   .buy .label{font-size:30px}
   .buy .price{font-size:30px;white-space:nowrap}
   .fine{font-size:14.5px;color:var(--ink-soft);margin-top:12px}
+  .vip{background:var(--ink);color:var(--cream);border-radius:14px;padding:20px 22px 18px;margin-top:22px}
+  .vip-top{display:flex;justify-content:space-between;align-items:baseline;font-size:34px;line-height:1;color:var(--cream)}
+  .vip p{margin:10px 0 14px;font-size:16px}
+  .vip .buy{background:var(--cream);color:var(--ink)}
+  .vip .buy:hover{background:#fff}
+  .vip .buy:focus-visible{outline-color:var(--cream)}
+  .vip .fine{color:#b9ae9d;margin:10px 0 0}
 
   /* sections */
   section{padding:44px;border-top:3px solid var(--ink)}
@@ -133,7 +140,7 @@
   TICKET LINK: every button on this page uses the one address below.
   Replace it with the Square payment link when it exists.
 -->
-<script>const TICKET_LINK = "https://square.link/u/h5uh7gJl";</script>
+<script>const TICKET_LINK = "https://square.link/u/h5uh7gJl"; const VIP_LINK = "";</script>
 
 <div class="pass">
   <main class="card">
@@ -158,6 +165,15 @@
         </a>
         <p class="fine"><b>Afterpay available</b> · 4 interest-free payments of $37.50</p>
         <p class="fine">21 and over, ID checked at the door. Only 40 passes. The address is emailed to pass holders before the event.</p>
+        <div class="vip">
+          <div class="vip-top"><span class="display">VIP Pass</span><span class="display">$250</span></div>
+          <p>Everything in the All Access Pass, plus the after-hours. When the kickback ends at 8, you stay for one more hour with Foe. Only 10 VIP passes.</p>
+          <a class="buy" data-buy-vip href="#">
+            <span class="label display">Get VIP</span>
+            <span class="price display">$250</span>
+          </a>
+          <p class="fine">Afterpay available · 4 interest-free payments of $62.50</p>
+        </div>
       </div>
     </div>
 
@@ -226,6 +242,14 @@
       a.addEventListener("click", function (e) { e.preventDefault(); });
       a.setAttribute("aria-disabled", "true");
       a.querySelector(".label").textContent = "Tickets open soon";
+    }
+  });
+  document.querySelectorAll("[data-buy-vip]").forEach(function (a) {
+    if (VIP_LINK) { a.href = VIP_LINK; }
+    else {
+      a.addEventListener("click", function (e) { e.preventDefault(); });
+      a.setAttribute("aria-disabled", "true");
+      a.querySelector(".label").textContent = "VIP opens soon";
     }
   });
 </script>
