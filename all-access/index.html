@@ -252,6 +252,24 @@
       a.querySelector(".label").textContent = "VIP opens soon";
     }
   });
+  // Sold out: the booking server keeps one count across both passes (40 in total).
+  function soldOut(sel) {
+    document.querySelectorAll(sel).forEach(function (a) {
+      a.removeAttribute("href");
+      a.setAttribute("aria-disabled", "true");
+      a.style.pointerEvents = "none";
+      a.style.opacity = ".55";
+      a.querySelector(".label").textContent = "Sold out";
+    });
+  }
+  fetch("https://bookings.torchatl.com/all-access/status", { cache: "no-store" })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (s) {
+      if (!s) return;
+      if (s.sold_out) soldOut("[data-buy], [data-buy-vip]");
+      else if (s.vip_sold_out) soldOut("[data-buy-vip]");
+    })
+    .catch(function () {});
 </script>
 </body>
 </html>
