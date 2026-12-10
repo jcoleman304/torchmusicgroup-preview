@@ -267,7 +267,7 @@
     .then(function (s) {
       if (!s) return;
       if (s.sold_out) soldOut("[data-buy], [data-buy-vip]");
-      else if (s.vip_sold_out) soldOut("[data-buy-vip]");
+      else if (s.vip_sold_out) document.querySelectorAll(".vip").forEach(function (v) { v.style.display = "none"; });
     })
     .catch(function () {});
 </script>
